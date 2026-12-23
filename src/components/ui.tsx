@@ -19,45 +19,96 @@ export function CinematicVideo({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const shouldPlayRef = useRef(eager);
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  // Load slightly before entering the viewport, but only decode/play what is actually on screen
+  const [nearView, setNearView] = useState(eager);
+  const [isVisible, setIsVisible] = useState(eager);
 
   useEffect(() => {
-    const video = videoRef.current;
     const wrap = wrapRef.current;
-    if (!video || !wrap) return;
+    if (!wrap) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setNearView(true);
+      setIsVisible(true);
+      return;
+    }
 
-    const io = new IntersectionObserver(
+    const loadObserver = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setNearView(true);
+          else if (entry.boundingClientRect.top > 0 || entry.boundingClientRect.bottom < 0) {
+            setNearView(false);
           }
         });
       },
-      { threshold: 0.05 }
+      { rootMargin: "250px 0px" }
     );
-    io.observe(wrap);
+    const playObserver = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => setIsVisible(entry.isIntersecting)),
+      { threshold: 0.01 }
+    );
 
-    let tween: gsap.core.Tween | undefined;
-    if (parallax) {
-      tween = gsap.fromTo(
-        video,
-        { yPercent: -8, scale: 1.18 },
-        {
-          yPercent: 8,
-          scale: 1.18,
-          ease: "none",
-          scrollTrigger: { trigger: wrap, start: "top bottom", end: "bottom top", scrub: true },
-        }
-      );
-    }
+    loadObserver.observe(wrap);
+    playObserver.observe(wrap);
     return () => {
-      io.disconnect();
-      tween?.scrollTrigger?.kill();
-      tween?.kill();
+      loadObserver.disconnect();
+      playObserver.disconnect();
+    };
+  }, []);
+
+  const shouldPlay = isVisible && nearView && !failed;
+  shouldPlayRef.current = shouldPlay;
+
+  // Play / pause based on actual visibility
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || failed) return;
+    if (shouldPlay) {
+      const playback = video.play();
+      playback?.catch(() => {
+        // Autoplay blocked: poster stays visible gracefully
+      });
+    } else {
+      video.pause();
+    }
+  }, [shouldPlay, failed, media.src]);
+
+  // Pause when the tab is hidden and resume only if still on screen
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      const video = videoRef.current;
+      if (!video || failed) return;
+      if (document.hidden) video.pause();
+      else if (shouldPlayRef.current) video.play().catch(() => {});
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, [failed]);
+
+  // Slow scroll parallax (desktop only — saves GPU work on phones)
+  useEffect(() => {
+    const video = videoRef.current;
+    const wrap = wrapRef.current;
+    if (!video || !wrap || !parallax) return;
+    if (typeof window === "undefined") return;
+    if (!window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches) return;
+
+    const tween = gsap.fromTo(
+      video,
+      { yPercent: -8, scale: 1.18 },
+      {
+        yPercent: 8,
+        scale: 1.18,
+        ease: "none",
+        scrollTrigger: { trigger: wrap, start: "top bottom", end: "bottom top", scrub: true },
+      }
+    );
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
     };
   }, [parallax]);
 
@@ -68,6 +119,7 @@ export function CinematicVideo({
         src={media.poster}
         alt=""
         aria-hidden
+        decoding="async"
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${loaded && !failed ? "opacity-0" : "opacity-100"}`}
         loading={eager ? "eager" : "lazy"}
       />
@@ -75,9 +127,9 @@ export function CinematicVideo({
         <video
           ref={videoRef}
           className={`video-grade absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${loaded ? "opacity-100" : "opacity-0"}`}
-          src={media.src}
+          src={nearView || eager ? media.src : undefined}
           poster={media.poster}
-          autoPlay
+          autoPlay={eager}
           muted
           loop
           playsInline
@@ -86,7 +138,7 @@ export function CinematicVideo({
           onLoadedData={() => setLoaded(true)}
           onCanPlay={(e) => {
             setLoaded(true);
-            e.currentTarget.play().catch(() => {});
+            if (shouldPlayRef.current) e.currentTarget.play().catch(() => {});
           }}
           onError={() => setFailed(true)}
           aria-hidden
