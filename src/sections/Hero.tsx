@@ -47,10 +47,10 @@ export function Hero({ started }: { started: boolean }) {
     <section id="home" ref={rootRef} className="grain relative h-[100svh] min-h-[620px] overflow-hidden bg-ink">
       <CinematicVideo media={V.hero} eager className="absolute inset-0 h-full w-full" />
 
-      <div className="hero-content relative z-10 flex h-full flex-col justify-end px-5 pb-24 md:px-10 md:pb-16">
-        <div className="hero-fade mb-6 flex items-center gap-4">
-          <span className="h-px w-12 bg-bronze" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.35em] text-bone/80">
+      <div className="hero-content relative z-10 flex h-full flex-col justify-end px-5 pb-24 md:px-10 md:pb-16" style={{ paddingBottom: "max(96px, calc(64px + env(safe-area-inset-bottom)))" }}>
+        <div className="hero-fade mb-5 flex items-center gap-3 md:mb-6 md:gap-4">
+          <span className="h-px w-8 shrink-0 bg-bronze md:w-12" />
+          <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.24em] text-bone/80 md:text-[11px] md:tracking-[0.35em]">
             Architecture · Engineering · Construction
           </span>
         </div>
@@ -66,10 +66,10 @@ export function Hero({ started }: { started: boolean }) {
           </span>
         </div>
 
-        <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <p className="hero-fade max-w-md text-base leading-relaxed text-bone/80 md:text-lg">
+        <div className="mt-6 flex flex-col gap-5 md:mt-8 md:flex-row md:items-end md:justify-between md:gap-6">
+          <p className="hero-fade max-w-md text-[15px] leading-relaxed text-bone/80 md:text-lg">
             Architecture. Engineering. Construction. Built to last.
-            <span className="mt-2 block text-sm text-bone/60">
+            <span className="mt-2 block text-[13px] leading-relaxed text-bone/60 md:text-sm">
               A cinematic studio for buildings that outlive trends — and expectations.
             </span>
           </p>
@@ -77,7 +77,7 @@ export function Hero({ started }: { started: boolean }) {
             <span className="hidden font-mono text-[10px] uppercase tracking-[0.3em] text-bone/50 md:block">
               Scroll to enter the film
             </span>
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-bone/40">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-bone/40" aria-hidden="true">
               <ArrowDown className="animate-cue h-4 w-4 text-bone" />
             </span>
           </div>
@@ -88,7 +88,7 @@ export function Hero({ started }: { started: boolean }) {
       <div className="hero-fade absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 rotate-90 font-mono text-[10px] uppercase tracking-[0.4em] text-bone/50 lg:block">
         Est. MMXXIV — Built to last
       </div>
-      <div className="hero-fade absolute bottom-5 left-5 z-10 font-mono text-[10px] uppercase tracking-[0.3em] text-bone/40 md:left-10">
+      <div className="hero-fade absolute bottom-5 right-5 left-5 z-10 font-mono text-[10px] uppercase tracking-[0.22em] text-bone/40 md:left-10 md:right-auto md:tracking-[0.3em]">
         Footage · Pexels — {V.hero.credit}
       </div>
     </section>

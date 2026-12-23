@@ -90,10 +90,10 @@ export function Process() {
                 STEP / {step.id}
               </div>
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
-                <h3 className="font-display text-5xl font-black uppercase leading-none tracking-tighter text-bone md:text-6xl">
+                <h3 className="font-display text-[clamp(1.9rem,9vw,3rem)] font-black uppercase leading-none tracking-tighter text-bone md:text-6xl">
                   {step.title}
                 </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-bone/75">{step.description}</p>
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-bone/75 md:text-sm">{step.description}</p>
                 <div className="mt-5 h-[3px] w-full bg-bone/15">
                   <div className="h-full bg-bronze" style={{ width: `${((i + 1) / PROCESS.length) * 100}%` }} />
                 </div>
@@ -112,7 +112,7 @@ export function Process() {
                 e.preventDefault();
                 document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="mt-8 border border-ink px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] transition-colors hover:bg-ink hover:text-bone"
+              className="mt-8 inline-flex min-h-[44px] items-center border border-ink px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] transition-colors hover:bg-ink hover:text-bone"
             >
               Begin step 01
             </a>

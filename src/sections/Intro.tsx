@@ -71,7 +71,7 @@ export function Intro() {
               </p>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <div className="flex gap-10 border-t border-bone/10 pt-6">
+              <div className="grid grid-cols-3 gap-4 border-t border-bone/10 pt-6 sm:gap-10">
                 <div>
                   <p className="font-display text-3xl font-black text-bone">01</p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.25em] text-bone/50">Team, one contract</p>
@@ -91,14 +91,14 @@ export function Intro() {
       </div>
 
       {/* full-bleed film strip */}
-      <div className="relative">
-        <div className="intro-big relative h-[62svh] min-h-[380px] w-[115%]">
+      <div className="relative h-[62svh] min-h-[380px] overflow-hidden">
+        <div className="intro-big absolute inset-y-0 left-0 w-[115%]">
           <CinematicVideo media={V.intro} className="absolute inset-0 h-full w-full" />
-          <div className="absolute bottom-6 left-5 z-10 md:left-10">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-bone/60">
-              Scene 02 — The city, from above · {V.intro.credit}
-            </p>
-          </div>
+        </div>
+        <div className="absolute bottom-6 left-5 right-5 z-10 md:left-10 md:right-10">
+          <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.24em] text-bone/70 md:tracking-[0.3em]">
+            Scene 02 — The city, from above · {V.intro.credit}
+          </p>
         </div>
       </div>
     </section>

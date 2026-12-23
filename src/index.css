@@ -19,6 +19,8 @@
 html {
   background: #0e0e0d;
   scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 html.lenis, html.lenis body { height: auto; }
@@ -79,11 +81,10 @@ body {
 
 /* scroll cue */
 @keyframes cue {
-  0% { transform: translateY(0); opacity: 1; }
-  70% { transform: translateY(14px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
+  0%, 100% { transform: translateY(-2px); opacity: 1; }
+  50% { transform: translateY(3px); opacity: 0.6; }
 }
-.animate-cue { animation: cue 2s cubic-bezier(0.65,0,0.35,1) infinite; }
+.animate-cue { animation: cue 2.2s ease-in-out infinite; }
 
 /* video treatment */
 .video-grade { filter: saturate(0.82) contrast(1.06) brightness(0.92); }
@@ -130,3 +131,57 @@ body {
 .field { transition: border-color .3s; }
 .field:focus { border-color: #c08a5a; outline: none; }
 .field-error { border-color: #c0392b !important; }
+
+/* ---------- Mobile ergonomics ---------- */
+@media (max-width: 767px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  /* Keep utility labels legible on small screens */
+  .font-mono {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .font-mono.text-\[12px\] {
+    font-size: 11px;
+  }
+
+  .text-xs {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  /* Comfortable minimum tap areas without changing visual rhythm */
+  header button,
+  header a {
+    min-height: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

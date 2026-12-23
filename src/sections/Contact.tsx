@@ -62,7 +62,7 @@ export function Contact() {
 
         <RevealLines
           as="h2"
-          className="mt-8 font-display text-[12vw] font-black uppercase leading-[0.9] tracking-tighter text-bone md:text-[7vw]"
+          className="mt-8 font-display text-[11vw] font-black uppercase leading-[0.9] tracking-tighter text-bone md:text-[7vw]"
           lines={[
             <>Let’s build</>,
             <>
@@ -116,7 +116,7 @@ export function Contact() {
                 </button>
               </FadeUp>
             ) : (
-              <form onSubmit={submit} noValidate className="border border-bone/15 bg-ink/60 p-6 backdrop-blur-md md:p-10">
+              <form onSubmit={submit} noValidate className="border border-bone/15 bg-ink/60 p-5 backdrop-blur-md sm:p-8 md:p-10">
                 <div className="grid gap-6 md:grid-cols-2">
                   <div>
                     <label htmlFor="name" className="font-mono text-[10px] uppercase tracking-[0.3em] text-bone/60">
@@ -182,10 +182,10 @@ export function Contact() {
                 <Magnetic strength={0.15}>
                   <button
                     type="submit"
-                    className="group mt-8 flex w-full items-center justify-between bg-bronze px-6 py-4 font-mono text-[12px] uppercase tracking-[0.25em] text-ink transition-colors hover:bg-bone md:w-auto md:min-w-[280px]"
+                    className="group mt-8 flex min-h-[52px] w-full items-center justify-between gap-3 bg-bronze px-4 font-mono text-[11px] uppercase tracking-[0.12em] text-ink transition-colors hover:bg-bone sm:px-5 md:w-auto md:min-w-[280px] md:gap-4 md:px-6 md:text-[12px] md:tracking-[0.25em]"
                   >
-                    Request a consultation
-                    <Send className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    <span>Request a consultation</span>
+                    <Send className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </button>
                 </Magnetic>
                 <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-bone/40">
@@ -205,25 +205,25 @@ export function Contact() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between border border-bone/20 bg-ink/60 p-6 backdrop-blur-md transition-colors hover:border-bronze"
+                className="group flex items-center justify-between gap-3 border border-bone/20 bg-ink/60 p-5 backdrop-blur-md transition-colors hover:border-bronze md:p-6"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-bone/50">WhatsApp</p>
-                  <p className="mt-2 font-display text-2xl font-black tracking-tight text-bone">+1 (555) 010-2030</p>
+                  <p className="mt-2 font-display text-xl font-black tracking-tight text-bone md:text-2xl">+1 (555) 010-2030</p>
                 </div>
-                <MessageCircle className="h-6 w-6 text-bronze transition-transform group-hover:scale-110" />
+                <MessageCircle className="h-6 w-6 shrink-0 text-bronze transition-transform group-hover:scale-110" />
               </a>
             </FadeUp>
             <FadeUp delay={0.1}>
               <a
                 href={`mailto:${EMAIL}`}
-                className="group flex items-center justify-between border border-bone/20 bg-ink/60 p-6 backdrop-blur-md transition-colors hover:border-bronze"
+                className="group flex items-center justify-between gap-3 border border-bone/20 bg-ink/60 p-5 backdrop-blur-md transition-colors hover:border-bronze md:p-6"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-bone/50">Email</p>
-                  <p className="mt-2 font-display text-2xl font-black tracking-tight text-bone">{EMAIL}</p>
+                  <p className="mt-2 break-words font-display text-xl font-black tracking-tight text-bone md:text-2xl">{EMAIL}</p>
                 </div>
-                <Mail className="h-6 w-6 text-bronze transition-transform group-hover:scale-110" />
+                <Mail className="h-6 w-6 shrink-0 text-bronze transition-transform group-hover:scale-110" />
               </a>
             </FadeUp>
             <FadeUp delay={0.15}>
@@ -242,7 +242,7 @@ export function Contact() {
                   e.preventDefault();
                   document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="group flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-bone/60 transition-colors hover:text-bronze"
+                className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-bone/60 transition-colors hover:text-bronze"
               >
                 Revisit the works
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />

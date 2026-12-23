@@ -58,7 +58,10 @@ export function Nav({ onNavigate }: { onNavigate: (href: string) => void }) {
           scrolled && !open ? "bg-ink/70 backdrop-blur-md" : ""
         }`}
       >
-        <div className="flex items-center justify-between px-5 py-4 md:px-10 md:py-5">
+        <div
+          className="flex items-center justify-between px-5 py-3 md:px-10 md:py-5"
+          style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}
+        >
           <button
             onClick={() => go("#home")}
             className="font-display text-lg font-black tracking-tight text-bone md:text-xl"
@@ -84,12 +87,12 @@ export function Nav({ onNavigate }: { onNavigate: (href: string) => void }) {
 
           <button
             onClick={() => setOpen(!open)}
-            className="flex items-center gap-3 text-bone"
+            className="flex items-center gap-2.5 py-1 text-bone md:gap-3"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
-            <span className="font-mono text-[11px] uppercase tracking-[0.3em]">{open ? "Close" : "Menu"}</span>
-            <span className="flex h-10 w-10 items-center justify-center border border-bone/30">
+            <span className="font-mono text-[11px] uppercase tracking-[0.26em] md:tracking-[0.3em]">{open ? "Close" : "Menu"}</span>
+            <span className="flex h-11 w-11 items-center justify-center border border-bone/30 md:h-10 md:w-10">
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </span>
           </button>
@@ -99,8 +102,8 @@ export function Nav({ onNavigate }: { onNavigate: (href: string) => void }) {
       {/* full-screen menu */}
       <div
         ref={overlayRef}
-        className="menu-clip fixed inset-0 z-[70] flex flex-col justify-between bg-coal px-5 pb-8 pt-24 md:px-10"
-        style={{ clipPath: "inset(0 0 100% 0)" }}
+        className="menu-clip fixed inset-0 z-[70] flex flex-col justify-between overflow-y-auto bg-coal px-5 pb-8 pt-24 md:px-10"
+        style={{ clipPath: "inset(0 0 100% 0)", paddingBottom: "max(32px, env(safe-area-inset-bottom))" }}
         aria-hidden={!open}
       >
         <nav className="flex flex-col" aria-label="Primary">
@@ -115,10 +118,10 @@ export function Nav({ onNavigate }: { onNavigate: (href: string) => void }) {
                 e.preventDefault();
                 go(link.href);
               }}
-              className="group flex items-baseline gap-4 border-b border-bone/10 py-3 md:py-4"
+              className="group flex items-baseline gap-4 border-b border-bone/10 py-3.5 md:py-4"
             >
               <span className="font-mono text-[11px] text-bronze">{link.index}</span>
-              <span className="font-display text-4xl font-black uppercase leading-none tracking-tight text-bone transition-all duration-300 group-hover:translate-x-3 group-hover:text-bronze md:text-6xl">
+              <span className="font-display text-[clamp(2rem,9vw,3rem)] font-black uppercase leading-none tracking-tight text-bone transition-all duration-300 group-hover:translate-x-3 group-hover:text-bronze md:text-6xl">
                 {link.label}
               </span>
               <ArrowUpRight className="ml-auto h-6 w-6 text-bone/30 transition-all group-hover:rotate-45 group-hover:text-bronze" />

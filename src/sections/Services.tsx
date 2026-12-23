@@ -63,7 +63,7 @@ export function Services() {
       <div className="px-5 py-24 md:px-10 md:py-36">
         <SectionTag index="03" label="What we do" dark />
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="font-display text-[13vw] font-black uppercase leading-[0.9] tracking-tighter md:text-[6vw]">
+          <h2 className="font-display text-[11.5vw] font-black uppercase leading-[0.9] tracking-tighter md:text-[6vw]">
             Capabilities<span className="text-bronze">.</span>
           </h2>
           <FadeUp>
